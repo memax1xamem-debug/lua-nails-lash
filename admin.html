@@ -80,7 +80,7 @@ $('activarPush').onclick=async()=>{
     await set(ref(db,path),{token,actualizado:Date.now()});
     if(anterior&&anterior!==path&&/^notificacionesAdmin\/[a-f0-9]{64}$/.test(anterior))await remove(ref(db,anterior));
     localStorage.setItem('luaPushPath',path);
-    pushStatus('Dispositivo registrado correctamente. Falta habilitar el envío desde el servidor.');
+    pushStatus('Dispositivo registrado correctamente. Las notificaciones de nuevos turnos están activadas.');
   }catch(e){pushStatus('No se pudo activar: '+(e.message||e.code));}
   finally{pushBusy=false;$('activarPush').disabled=$('desactivarPush').disabled=false;}
 };
